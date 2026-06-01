@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Signal Calculator</title>
+    <meta
+      name="description"
+      content="A responsive GitHub Pages calculator with keyboard support and calculation history."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=IBM+Plex+Mono:wght@400;500&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="hero">
+        <p class="eyebrow">GitHub Pages Demo</p>
+        <h1>Signal Calculator</h1>
+        <p class="lede">
+          A clean four-function calculator with keyboard input, operation history,
+          and a layout that holds up on mobile and desktop.
+        </p>
+      </section>
+
+      <section class="calculator" aria-label="Calculator">
+        <div class="display-panel">
+          <div class="display-meta">
+            <span id="status" aria-live="polite">Ready</span>
+            <button id="clear-history" class="ghost-button" type="button">Clear history</button>
+          </div>
+          <div class="expression" id="expression">0</div>
+          <output class="result" id="result" for="calculator-form">0</output>
+        </div>
+
+        <div class="workspace">
+          <form id="calculator-form" class="keypad" autocomplete="off">
+            <button type="button" data-action="clear" class="action">AC</button>
+            <button type="button" data-action="delete" class="action">DEL</button>
+            <button type="button" data-action="percent" class="action">%</button>
+            <button type="button" data-operator="/" class="operator">÷</button>
+
+            <button type="button" data-number="7">7</button>
+            <button type="button" data-number="8">8</button>
+            <button type="button" data-number="9">9</button>
+            <button type="button" data-operator="*" class="operator">×</button>
+
+            <button type="button" data-number="4">4</button>
+            <button type="button" data-number="5">5</button>
+            <button type="button" data-number="6">6</button>
+            <button type="button" data-operator="-" class="operator">−</button>
+
+            <button type="button" data-number="1">1</button>
+            <button type="button" data-number="2">2</button>
+            <button type="button" data-number="3">3</button>
+            <button type="button" data-operator="+" class="operator">+</button>
+
+            <button type="button" data-number="0" class="zero">0</button>
+            <button type="button" data-action="decimal">.</button>
+            <button type="button" data-action="equals" class="equals">=</button>
+          </form>
+
+          <aside class="history-panel" aria-label="Calculation history">
+            <div class="history-header">
+              <h2>History</h2>
+              <span id="history-count">0 entries</span>
+            </div>
+            <ol id="history-list" class="history-list"></ol>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>

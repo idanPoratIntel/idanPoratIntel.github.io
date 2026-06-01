@@ -1,0 +1,321 @@
+:root {
+  --bg: #f6efe5;
+  --bg-accent: #ead8c0;
+  --panel: rgba(255, 252, 247, 0.76);
+  --panel-strong: rgba(255, 252, 247, 0.92);
+  --text: #1d1f1d;
+  --muted: #675f55;
+  --line: rgba(29, 31, 29, 0.1);
+  --primary: #0f766e;
+  --primary-strong: #115e59;
+  --warm: #c2410c;
+  --shadow: 0 24px 80px rgba(58, 42, 26, 0.14);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  font-family: "Space Grotesk", "Segoe UI", sans-serif;
+  color: var(--text);
+  background:
+    radial-gradient(circle at top left, rgba(194, 65, 12, 0.18), transparent 28%),
+    radial-gradient(circle at bottom right, rgba(15, 118, 110, 0.2), transparent 24%),
+    linear-gradient(160deg, var(--bg) 0%, #f8f4ee 48%, var(--bg-accent) 100%);
+}
+
+body::before,
+body::after {
+  content: "";
+  position: fixed;
+  inset: auto;
+  border-radius: 999px;
+  filter: blur(12px);
+  pointer-events: none;
+}
+
+body::before {
+  top: 4rem;
+  right: 10vw;
+  width: 12rem;
+  height: 12rem;
+  background: rgba(194, 65, 12, 0.1);
+}
+
+body::after {
+  left: 8vw;
+  bottom: 3rem;
+  width: 14rem;
+  height: 14rem;
+  background: rgba(15, 118, 110, 0.09);
+}
+
+.shell {
+  width: min(1120px, calc(100% - 2rem));
+  margin: 0 auto;
+  padding: 3rem 0 4rem;
+}
+
+.hero {
+  max-width: 42rem;
+  margin-bottom: 2rem;
+  animation: fade-up 500ms ease-out;
+}
+
+.eyebrow {
+  margin: 0 0 0.75rem;
+  color: var(--warm);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: clamp(2.8rem, 6vw, 5rem);
+  line-height: 0.96;
+}
+
+.lede {
+  max-width: 36rem;
+  margin: 1rem 0 0;
+  color: var(--muted);
+  font-size: 1.05rem;
+  line-height: 1.65;
+}
+
+.calculator {
+  position: relative;
+  padding: 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.4);
+  border-radius: 28px;
+  background: var(--panel);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(18px);
+  animation: fade-up 700ms ease-out;
+}
+
+.display-panel {
+  padding: 1.1rem;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(17, 94, 89, 0.1), rgba(255, 255, 255, 0.58));
+  border: 1px solid rgba(255, 255, 255, 0.55);
+}
+
+.display-meta,
+.history-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.display-meta {
+  margin-bottom: 0.75rem;
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.ghost-button {
+  border: 0;
+  padding: 0.45rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(29, 31, 29, 0.06);
+  color: var(--text);
+  font: inherit;
+  cursor: pointer;
+}
+
+.expression,
+.result {
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  overflow-wrap: anywhere;
+}
+
+.expression {
+  min-height: 1.5em;
+  color: var(--muted);
+  font-size: 1rem;
+}
+
+.result {
+  display: block;
+  min-height: 1.3em;
+  margin-top: 0.35rem;
+  font-size: clamp(2.6rem, 9vw, 4.5rem);
+  line-height: 1.05;
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1.6fr) minmax(280px, 1fr);
+  gap: 1rem;
+  margin-top: 1rem;
+}
+
+.keypad,
+.history-panel {
+  border-radius: 22px;
+  background: var(--panel-strong);
+  border: 1px solid var(--line);
+}
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+  padding: 1rem;
+}
+
+.keypad button {
+  border: 0;
+  min-height: 4.25rem;
+  border-radius: 18px;
+  background: #fffaf3;
+  color: var(--text);
+  font: inherit;
+  font-size: 1.2rem;
+  font-weight: 500;
+  cursor: pointer;
+  box-shadow: inset 0 -4px 0 rgba(29, 31, 29, 0.06);
+  transition: transform 140ms ease, background-color 140ms ease, box-shadow 140ms ease;
+}
+
+.keypad button:hover,
+.ghost-button:hover {
+  transform: translateY(-1px);
+}
+
+.keypad button:active,
+.ghost-button:active {
+  transform: translateY(1px);
+}
+
+.keypad .operator {
+  background: rgba(15, 118, 110, 0.12);
+  color: var(--primary-strong);
+}
+
+.keypad .action {
+  background: rgba(194, 65, 12, 0.09);
+  color: var(--warm);
+}
+
+.keypad .equals {
+  background: linear-gradient(180deg, var(--primary), var(--primary-strong));
+  color: white;
+}
+
+.keypad .zero {
+  grid-column: span 2;
+}
+
+.history-panel {
+  padding: 1rem;
+}
+
+.history-header {
+  margin-bottom: 0.8rem;
+}
+
+.history-header h2 {
+  margin: 0;
+  font-size: 1rem;
+}
+
+.history-header span {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.history-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.history-list li {
+  padding: 0.85rem 0.9rem;
+  border-radius: 16px;
+  background: rgba(29, 31, 29, 0.04);
+  border: 1px solid rgba(29, 31, 29, 0.06);
+  font-family: "IBM Plex Mono", Consolas, monospace;
+  opacity: 0;
+  transform: translateY(6px);
+  animation: list-in 220ms ease-out forwards;
+}
+
+.history-list .history-expression {
+  display: block;
+  color: var(--muted);
+  font-size: 0.85rem;
+}
+
+.history-list .history-value {
+  display: block;
+  margin-top: 0.3rem;
+  font-size: 1rem;
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes list-in {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 880px) {
+  .workspace {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .shell {
+    width: min(100% - 1rem, 1120px);
+    padding-top: 1rem;
+  }
+
+  .calculator {
+    padding: 0.85rem;
+    border-radius: 24px;
+  }
+
+  .display-meta,
+  .history-header {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .keypad {
+    gap: 0.65rem;
+    padding: 0.75rem;
+  }
+
+  .keypad button {
+    min-height: 3.9rem;
+    border-radius: 16px;
+  }
+}
